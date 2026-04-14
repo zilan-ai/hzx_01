@@ -1,0 +1,105 @@
+{
+  "personalInfo": {
+    "name": "黄昭宪",
+    "title": "游戏运营", 
+    "bio": "热爱游戏行业，专注于游戏运营，具有丰富的游戏运营经验和用户增长策略。熟悉游戏数据分析、活动策划和用户运营，擅长通过数据驱动优化运营策略。", 
+    "email": "z5631358@163.com",
+    "socialLinks": {
+      "phone": "15521210971",
+      "qq": "467459985"
+    },
+    "avatar": "https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=pixel%20style%20portrait%20of%20a%20young%20asian%20man%20with%20glasses%20playing%20ukulele%20in%20room%20with%20window%20city%20view,%208-bit%20style,%20green%20and%20black%20color%20scheme&image_size=square"
+  },
+  "skills": [
+    {
+      "name": "游戏数据分析",
+      "level": 90,
+      "icon": "data"
+    },
+    {
+      "name": "活动策划",
+      "level": 85,
+      "icon": "event"
+    },
+    {
+      "name": "用户运营",
+      "level": 80,
+      "icon": "user"
+    },
+    {
+      "name": "市场推广",
+      "level": 95,
+      "icon": "market"
+    },
+    {
+      "name": "数据可视化",
+      "level": 90,
+      "icon": "visual"
+    },
+    {
+      "name": "用户增长",
+      "level": 85,
+      "icon": "growth"
+    },
+    {
+      "name": "游戏产品",
+      "level": 70,
+      "icon": "game"
+    },
+    {
+      "name": "团队协作",
+      "level": 85,
+      "icon": "team"
+    }
+  ], 
+  "projects": [
+    {
+      "id": 1,
+      "title": "游戏用户增长策略",
+      "description": "制定并执行游戏用户增长策略，通过数据分析和活动策划，实现用户量和活跃度的显著提升。负责用户分层运营和留存优化。",
+      "techStack": ["数据分析", "用户运营", "活动策划"],
+      "image": "https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=pixel%20style%20game%20user%20growth%20dashboard%20with%20green%20and%20black%20colors,%208-bit%20style&image_size=square",
+      "githubLink": "https://github.com/hzx/game-growth"
+    },
+    {
+      "id": 2,
+      "title": "游戏活动策划与执行",
+      "description": "策划并执行多个游戏运营活动，包括节日活动、周年庆等，提升用户参与度和付费转化。负责活动数据分析和效果评估。",
+      "techStack": ["活动策划", "市场推广", "数据分析"],
+      "image": "https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=pixel%20style%20game%20event%20interface%20with%20green%20neon%20effects,%208-bit%20style&image_size=square",
+      "githubLink": "https://github.com/hzx/game-events"
+    },
+    {
+      "id": 3,
+      "title": "游戏数据分析系统",
+      "description": "设计并开发游戏数据分析系统，实现用户行为、留存率、付费转化等关键指标的可视化展示，为运营决策提供数据支持。",
+      "techStack": ["数据可视化", "数据分析", "游戏运营"],
+      "image": "https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=pixel%20style%20data%20dashboard%20with%20game%20metrics,%208-bit%20style%20with%20green%20and%20black%20colors&image_size=square",
+      "githubLink": "https://github.com/hzx/game-analytics"
+    }
+  ], 
+  "experience": {
+    "work": [
+      {
+        "company": "江西贪玩信息技术有限公司",
+        "position": "游戏客服",
+        "period": "2018.12 - 2021.07",
+        "description": "【团队管理】负责页游项目客服团队工作安排、成员管理与培训；【流程优化】完善客服后台维护，优化客服工作流程，提升团队服务效率"
+      },
+      {
+        "company": "江西贪玩信息技术有限公司",
+        "position": "发行渠道运营",
+        "period": "2021.07 - 2024.12",
+        "description": "【渠道联运管理】负责《热血合击》《原始传奇》《山海经之名剑录》等多款页游/手游的渠道联运对接，与研发、商务、设计等多部门协同，独立完成项目前期接入到上线全流程，优化平台对接流程，将渠道接入周期缩短30%；【版本运营规划】与研发团队深度协作制定版本内容规划，跟进版本活动上线，基于运营视角评估游戏内资源产出，制定迭代优化方案，协助商务争取渠道活动曝光资源；【商业化设计】与渠道方沟通商业化整体规划与设计，争取运营角度资源曝光，监测素材资源投放效果并提供优化建议；【活动策划执行】月均策划1-2次平台级活动，覆盖素材准备、落地宣传到效果复盘全流程，输出活动总结分析报告，为市场投放提供数据支撑；【数据分析监控】建立日/周/月数据监控体系，运用Excel、AI等工具快速完成数据分析与文案输出，为市场、设计等部门提供数据参考模型，确保运营目标达成；【日常运营维护】负责游戏开服、合服、活动上线、公告发布等日常运营工作，处理玩家异常问题，审查渠道资源发放，确保游戏环境健康运营；【玩家社区运营】组织社区日常活动提升活跃度与玩家粘性，维护核心用户群体，负责线下活动运营，收集玩家反馈优化产品体验"
+      }
+    ], 
+    "education": [
+      {
+        "school": "广州科技贸易职业学院",
+        "degree": "艺术设计",
+        "period": "2015 - 2018",
+        "description": "主修艺术设计，学习平面设计、视觉传达、UI/UX设计等课程，专注于数字媒体设计方向。"
+      }
+    ]
+  }
+}

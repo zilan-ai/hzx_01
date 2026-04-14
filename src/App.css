@@ -1,0 +1,130 @@
+/* 导入像素字体 */
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
+
+/* 全局样式重置 */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Consolas', monospace;
+  background-color: #000000;
+  color: #00FF00;
+  overflow-x: hidden;
+}
+
+/* 像素字体类 */
+.font-pixel {
+  font-family: 'Press Start 2P', cursive;
+}
+
+/* 滚动条样式 */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #1A1A1A;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #00FF00;
+  border: 2px solid #1A1A1A;
+}
+
+/* 链接样式 */
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+/* 按钮通用样式 */
+button {
+  font-family: inherit;
+  cursor: pointer;
+  background: none;
+  border: none;
+  outline: none;
+}
+
+/* 输入框和文本域样式 */
+input, textarea {
+  font-family: inherit;
+  background: none;
+  border: none;
+  outline: none;
+  resize: none;
+}
+
+/* 动画效果 */
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.5;
+  }
+}
+
+.animate-pulse {
+  animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+/* 明显的闪烁动画 */
+@keyframes blink {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.1;
+  }
+}
+
+.animate-blink {
+  animation: blink 0.8s ease-in-out infinite;
+  box-shadow: 0 0 8px rgba(0, 255, 0, 0.8);
+}
+
+/* 霓虹发光效果 */
+.neon-glow {
+  text-shadow: 0 0 5px #00FF00, 0 0 10px #00FF00, 0 0 15px #00FF00;
+}
+
+/* 响应式调整 */
+@media (max-width: 768px) {
+  .font-pixel {
+    font-size: 0.8rem;
+  }
+}
+
+/* 代码块样式 */
+code {
+  font-family: 'Consolas', monospace;
+  background-color: #1A1A1A;
+  padding: 0.2rem 0.4rem;
+  border-radius: 3px;
+  color: #00FFFF;
+}
+
+/* 页面过渡效果 */
+.page-transition {
+  transition: opacity 0.3s ease-in-out;
+}
+
+.page-transition-enter {
+  opacity: 0;
+}
+
+.page-transition-enter-active {
+  opacity: 1;
+}
+
+.page-transition-exit {
+  opacity: 1;
+}
+
+.page-transition-exit-active {
+  opacity: 0;
+}
