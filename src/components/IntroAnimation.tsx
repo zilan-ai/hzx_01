@@ -88,6 +88,28 @@ const IntroAnimation: React.FC<IntroAnimationProps> = ({ onComplete }) => {
   // 解码效果
   const [decodedText, setDecodedText] = useState('');
   const [decodeProgress, setDecodeProgress] = useState(0);
+  
+  // 网络拓扑图状态
+  const [networkNodes, setNetworkNodes] = useState([
+    { id: 'TOK', x: 80, y: 100, status: 'online' },
+    { id: 'LON', x: 300, y: 80, status: 'online' },
+    { id: 'NYC', x: 200, y: 150, status: 'online' },
+    { id: 'BER', x: 350, y: 150, status: 'online' },
+    { id: 'TYO', x: 120, y: 200, status: 'online' },
+    { id: 'SHA', x: 250, y: 200, status: 'online' },
+    { id: 'YOU', x: 180, y: 250, status: 'online' }
+  ]);
+  const [pulsePosition, setPulsePosition] = useState(0);
+  
+  // 系统资源状态
+  const [systemResources, setSystemResources] = useState({
+    cpu: 78,
+    memory: 1.2,
+    memoryTotal: 1.6,
+    networkUp: 34,
+    networkDown: 12,
+    diskEncrypt: 82
+  });
 
   // 初始化粒子
   useEffect(() => {
@@ -128,7 +150,7 @@ const IntroAnimation: React.FC<IntroAnimationProps> = ({ onComplete }) => {
     if (phase === 0 && countdown < 100) {
       const timer = setTimeout(() => {
         setCountdown(prev => prev + 1);
-      }, 8);
+      }, 15);
       return () => clearTimeout(timer);
     } else if (phase === 0 && countdown === 100) {
       setPhase(1);
@@ -432,6 +454,208 @@ const IntroAnimation: React.FC<IntroAnimationProps> = ({ onComplete }) => {
       ctx.shadowColor = 'transparent';
       ctx.shadowBlur = 0;
 
+      // 绘制全球网络拓扑图（右上角）- 地球仪样式
+      const networkTopologyX = canvas.width - 350;
+      const networkTopologyY = 100;
+      const globeRadius = 120;
+      const globeCenterX = networkTopologyX + globeRadius;
+      const globeCenterY = networkTopologyY + globeRadius;
+      
+      // 绘制标题
+      ctx.save(); // 保存当前状态
+      ctx.fillStyle = '#00FF00';
+      ctx.font = '14px Consolas, monospace';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'top';
+      ctx.shadowColor = 'transparent'; // 确保没有阴影导致抖动
+      ctx.shadowBlur = 0;
+      ctx.imageSmoothingEnabled = false; // 禁用图像平滑，减少抖动
+      ctx.fillText('GLOBAL NETWORK', Math.round(globeCenterX), Math.round(networkTopologyY - 30)); // 坐标取整
+      ctx.restore(); // 恢复状态
+      
+      // 绘制地球仪外圈
+      ctx.beginPath();
+      ctx.arc(globeCenterX, globeCenterY, globeRadius, 0, Math.PI * 2);
+      ctx.strokeStyle = 'rgba(0, 255, 65, 0.5)';
+      ctx.lineWidth = 3;
+      ctx.stroke();
+      
+      // 绘制经纬线
+      ctx.strokeStyle = 'rgba(0, 255, 65, 0.2)';
+      ctx.lineWidth = 1;
+      
+      // 经线
+      for (let i = 0; i < 6; i++) {
+        const angle = (i / 6) * Math.PI;
+        const startX = globeCenterX + Math.cos(angle - Math.PI / 2) * globeRadius;
+        const startY = globeCenterY + Math.sin(angle - Math.PI / 2) * globeRadius;
+        const endX = globeCenterX + Math.cos(angle + Math.PI / 2) * globeRadius;
+        const endY = globeCenterY + Math.sin(angle + Math.PI / 2) * globeRadius;
+        
+        ctx.beginPath();
+        ctx.moveTo(startX, startY);
+        ctx.lineTo(endX, endY);
+        ctx.stroke();
+      }
+      
+      // 纬线
+      for (let i = 1; i < 4; i++) {
+        const y = globeCenterY - globeRadius + (i / 4) * 2 * globeRadius;
+        const halfWidth = Math.sqrt(globeRadius * globeRadius - (y - globeCenterY) * (y - globeCenterY));
+        
+        ctx.beginPath();
+        ctx.moveTo(globeCenterX - halfWidth, y);
+        ctx.lineTo(globeCenterX + halfWidth, y);
+        ctx.stroke();
+      }
+      
+      // 地球仪上的节点位置（经纬度转换为坐标）
+      const globeNodes = [
+        { id: 'TOK', lat: 35, lon: 139 },
+        { id: 'LON', lat: 51, lon: -0.1 },
+        { id: 'NYC', lat: 40, lon: -74 },
+        { id: 'BER', lat: 52, lon: 13 },
+        { id: 'TYO', lat: 35, lon: 139 },
+        { id: 'SHA', lat: 31, lon: 121 },
+        { id: 'YOU', lat: 39, lon: 116 } // 北京作为当前位置
+      ];
+      
+      // 转换经纬度到地球仪坐标
+      const latLonToXY = (lat: number, lon: number) => {
+        const phi = (90 - lat) * Math.PI / 180;
+        const theta = (lon + 180) * Math.PI / 180;
+        
+        let x = Math.sin(phi) * Math.cos(theta);
+        let y = Math.cos(phi);
+        let z = Math.sin(phi) * Math.sin(theta);
+        
+        // 简单的正射投影
+        const scale = globeRadius * 0.8;
+        return {
+          x: globeCenterX + x * scale,
+          y: globeCenterY - y * scale,
+          visible: z > 0 // 只显示正面的点
+        };
+      };
+      
+      // 绘制地球仪上的节点
+      globeNodes.forEach(node => {
+        const pos = latLonToXY(node.lat, node.lon);
+        if (pos.visible) {
+          const nodeColor = node.id === 'YOU' ? '#00FFFF' : '#00FF00';
+          
+          // 绘制节点
+          ctx.beginPath();
+          ctx.arc(pos.x, pos.y, node.id === 'YOU' ? 8 : 5, 0, Math.PI * 2);
+          ctx.fillStyle = nodeColor;
+          ctx.shadowColor = nodeColor;
+          ctx.shadowBlur = node.id === 'YOU' ? 15 : 8;
+          ctx.fill();
+          ctx.shadowBlur = 0;
+          
+          // 绘制标签
+          ctx.fillStyle = '#FFFFFF';
+          ctx.font = '10px Consolas, monospace';
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'top';
+          ctx.fillText(node.id, pos.x, pos.y + 12);
+        }
+      });
+      
+      // 绘制当前位置的标记
+      const youPos = latLonToXY(39, 116);
+      if (youPos.visible) {
+        ctx.fillStyle = '#00FFFF';
+        ctx.font = '12px Consolas, monospace';
+        ctx.textAlign = 'center';
+        ctx.fillText('YOUR POSITION', globeCenterX, networkTopologyY + 2 * globeRadius + 20);
+      }
+      
+      // 绘制网络状态信息
+      ctx.fillStyle = '#00FFFF';
+      ctx.font = '12px Consolas, monospace';
+      ctx.textAlign = 'center';
+      ctx.fillText(`Latency: 24ms | Route: 7 hops`, globeCenterX, networkTopologyY + 2 * globeRadius + 40);
+      
+      // 绘制系统资源仪表盘（右下角）- 调整位置
+      const dashboardX = canvas.width - 450;
+      const dashboardY = canvas.height - 220;
+      
+      // 绘制标题
+      ctx.fillStyle = '#00FF00';
+      ctx.font = '14px Consolas, monospace';
+      ctx.textAlign = 'left';
+      ctx.fillText('SYSTEM RESOURCES', dashboardX, dashboardY - 20);
+      
+      // CPU负载
+      ctx.fillStyle = '#00FFFF';
+      ctx.font = '12px Consolas, monospace';
+      ctx.fillText(`CPU LOAD`, dashboardX, dashboardY + 10);
+      const cpuBarWidth = 150;
+      const cpuBarHeight = 20;
+      // 背景条
+      ctx.fillStyle = '#1A1A1A';
+      ctx.fillRect(dashboardX, dashboardY + 20, cpuBarWidth, cpuBarHeight);
+      // 进度条
+      ctx.fillStyle = '#00FF00';
+      ctx.fillRect(dashboardX, dashboardY + 20, cpuBarWidth * systemResources.cpu / 100, cpuBarHeight);
+      // 百分比文本
+      ctx.fillStyle = '#00FFFF';
+      ctx.font = '12px Consolas, monospace';
+      ctx.textAlign = 'right';
+      ctx.fillText(`${systemResources.cpu}%`, dashboardX + cpuBarWidth + 20, dashboardY + 35);
+      
+      // 内存使用
+      ctx.fillStyle = '#00FFFF';
+      ctx.font = '12px Consolas, monospace';
+      ctx.textAlign = 'left';
+      ctx.fillText(`MEMORY`, dashboardX + 200, dashboardY + 10);
+      // 背景条 - 调整宽度
+      const memoryBarWidth = 130;
+      ctx.fillStyle = '#1A1A1A';
+      ctx.fillRect(dashboardX + 200, dashboardY + 20, memoryBarWidth, cpuBarHeight);
+      // 进度条
+      const memoryUsage = systemResources.memory;
+      const memoryPercent = (memoryUsage / systemResources.memoryTotal) * 100;
+      ctx.fillStyle = '#00FF00';
+      ctx.fillRect(dashboardX + 200, dashboardY + 20, memoryBarWidth * memoryPercent / 100, cpuBarHeight);
+      // 内存文本 - 调整位置
+      ctx.fillStyle = '#00FFFF';
+      ctx.font = '12px Consolas, monospace';
+      ctx.textAlign = 'right';
+      ctx.fillText(`${systemResources.memory.toFixed(1)}GB/${systemResources.memoryTotal.toFixed(1)}GB`, dashboardX + 200 + memoryBarWidth + 30, dashboardY + 35);
+      
+      // 网络I/O
+      ctx.fillStyle = '#00FFFF';
+      ctx.font = '12px Consolas, monospace';
+      ctx.textAlign = 'left';
+      ctx.fillText(`NETWORK I/O`, dashboardX, dashboardY + 60);
+      ctx.fillText(`↑ ${systemResources.networkUp}MB/s`, dashboardX, dashboardY + 80);
+      ctx.fillText(`↓ ${systemResources.networkDown}MB/s`, dashboardX, dashboardY + 95);
+      
+      // 磁盘加密
+      ctx.fillStyle = '#00FFFF';
+      ctx.font = '12px Consolas, monospace';
+      ctx.textAlign = 'left';
+      ctx.fillText(`DISK ENCRYPT`, dashboardX + 200, dashboardY + 60);
+      // 背景条
+      ctx.fillStyle = '#1A1A1A';
+      ctx.fillRect(dashboardX + 200, dashboardY + 70, cpuBarWidth, cpuBarHeight);
+      // 进度条
+      ctx.fillStyle = '#00FF00';
+      ctx.fillRect(dashboardX + 200, dashboardY + 70, cpuBarWidth * systemResources.diskEncrypt / 100, cpuBarHeight);
+      // 百分比文本
+      ctx.fillStyle = '#00FFFF';
+      ctx.font = '12px Consolas, monospace';
+      ctx.textAlign = 'right';
+      ctx.fillText(`${systemResources.diskEncrypt}%`, dashboardX + 200 + cpuBarWidth + 20, dashboardY + 85);
+      
+      // 加密状态
+      ctx.fillStyle = '#00FFFF';
+      ctx.font = '12px Consolas, monospace';
+      ctx.textAlign = 'left';
+      ctx.fillText(`Encryption: AES-256-GCM | Status: ACTIVE`, dashboardX, dashboardY + 130);
+
       animationIdRef.current = requestAnimationFrame(draw);
     };
 
@@ -450,7 +674,7 @@ const IntroAnimation: React.FC<IntroAnimationProps> = ({ onComplete }) => {
       }
       window.removeEventListener('resize', handleResize);
     };
-  }, [phase, countdown, skeletonPhase, mousePos, selectedMode, terminalCommands, currentCommandIndex, commandDisplayTime, terminalInput, cursorVisible, decodedText]);
+  }, [phase, countdown, skeletonPhase, mousePos, selectedMode, terminalCommands, currentCommandIndex, commandDisplayTime, terminalInput, cursorVisible, decodedText, systemResources]);
 
   useEffect(() => {
     const timer = setInterval(() => {
@@ -548,6 +772,31 @@ const IntroAnimation: React.FC<IntroAnimationProps> = ({ onComplete }) => {
       clearInterval(cursorTimer);
       clearInterval(decodeTimer);
     };
+  }, []);
+  
+  // 网络拓扑图脉冲动画
+  useEffect(() => {
+    const pulseTimer = setInterval(() => {
+      setPulsePosition(prev => (prev + 1) % 100);
+    }, 50);
+    
+    return () => clearInterval(pulseTimer);
+  }, []);
+  
+  // 系统资源实时更新
+  useEffect(() => {
+    const resourceTimer = setInterval(() => {
+      setSystemResources(prev => ({
+        ...prev,
+        cpu: Math.floor(Math.random() * 10) + 70, // 70-80%
+        memory: Math.random() * 0.4 + 1.0, // 1.0-1.4GB
+        networkUp: Math.floor(Math.random() * 10) + 30, // 30-40MB/s
+        networkDown: Math.floor(Math.random() * 5) + 10, // 10-15MB/s
+        diskEncrypt: Math.floor(Math.random() * 5) + 80 // 80-85%
+      }));
+    }, 2000);
+    
+    return () => clearInterval(resourceTimer);
   }, []);
 
   return (
