@@ -19,13 +19,13 @@ const AboutMe: React.FC = () => {
   }, [currentIndex, text, typingSpeed]);
 
   return (
-    <section className="py-20 bg-black">
+    <section className="py-20 bg-[#0a0a0a]">
       <div className="container mx-auto px-4">
-        <h2 className="text-[#00FF00] font-pixel text-3xl mb-12 text-center">
+        <h2 className="text-[#34d399] font-pixel text-3xl mb-12 text-center text-shadow">
           关于我
         </h2>
         <div className="max-w-4xl mx-auto flex flex-col md:flex-row items-center gap-8">
-          <div className="w-48 h-48 border-4 border-[#00FF00] overflow-hidden">
+          <div className="w-48 h-48 border-4 border-[#374151] overflow-hidden">
             <img 
               src={personalInfo.avatar} 
               alt={personalInfo.name} 
@@ -33,13 +33,13 @@ const AboutMe: React.FC = () => {
             />
           </div>
           <div className="flex-1">
-            <h3 className="text-[#00FF00] font-pixel text-2xl mb-4">
+            <h3 className="text-[#f9fafb] font-pixel text-[28px] mb-4">
               {personalInfo.name}
             </h3>
-            <p className="text-[#00FFFF] font-mono text-lg mb-6">
+            <p className="text-[#34d399] font-mono text-lg mb-6">
               {personalInfo.title}
             </p>
-            <p className="text-[#00FFFF] font-mono text-lg mb-8">
+            <p className="text-[#9ca3af] font-mono text-lg mb-8 leading-[1.8]">
               {displayText}
               {currentIndex < text.length && (
                 <span className="animate-pulse">|</span>
@@ -50,7 +50,7 @@ const AboutMe: React.FC = () => {
               <SkillTag>数据分析</SkillTag>
               <SkillTag>活动策划</SkillTag>
               <SkillTag>用户增长</SkillTag>
-              <SkillTag>市场推广</SkillTag>
+
             </div>
           </div>
         </div>
@@ -61,7 +61,7 @@ const AboutMe: React.FC = () => {
 
 const SkillTag: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   return (
-    <span className="text-[#00FF00] border border-[#00FF00] px-3 py-1 font-mono text-sm hover:bg-[#00FF00] hover:text-black transition-colors duration-300">
+    <span className="text-[#34d399] border border-[#374151] px-3 py-1 font-mono text-sm hover:border-[#34d399] hover:bg-[#34d399]/10 transition-colors duration-300">
       {children}
     </span>
   );

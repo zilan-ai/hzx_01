@@ -63,17 +63,8 @@ const Hero: React.FC = () => {
         <h1 className="text-[#00FF00] font-pixel text-5xl md:text-7xl mb-4 animate-pulse">
           黄昭宪
         </h1>
-        <p className="text-[#00FFFF] font-mono text-xl md:text-2xl">
-          游戏运营
-        </p>
-        <div className="mt-8">
-          <a 
-            href="#projects" 
-            className="inline-block text-[#00FF00] border-2 border-[#00FF00] px-6 py-3 font-pixel text-sm hover:bg-[#00FF00] hover:text-black transition-colors duration-300"
-          >
-            查看项目
-          </a>
-        </div>
+
+
       </div>
     </section>
   );

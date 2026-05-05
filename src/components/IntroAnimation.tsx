@@ -71,11 +71,10 @@ const IntroAnimation: React.FC<IntroAnimationProps> = ({ onComplete }) => {
   const [systemLog, setSystemLog] = useState(getSystemLog());
   const [fps, setFps] = useState(60);
   const [terminalCommands, setTerminalCommands] = useState<string[]>([
-    'Connecting to server...',
-    'Bypassing firewall...',
-    'Establishing secure connection...',
-    'Decrypting security protocols...',
-    'Access granted. Redirecting...'
+    '初始化用户档案...',
+    '身份确认: 黄昭宪',
+    '角色: 游戏发行渠道运营专家',
+    '状态: 7年经验 | 1亿+流水操盘 | 在线'
   ]);
   const [currentCommandIndex, setCurrentCommandIndex] = useState(0);
   const [commandDisplayTime, setCommandDisplayTime] = useState(0);
@@ -390,11 +389,13 @@ const IntroAnimation: React.FC<IntroAnimationProps> = ({ onComplete }) => {
       
       // 根据进度显示不同的文本
       if (progress < 0.3) {
-        mainText = 'Establishing secure connection...';
+        mainText = '初始化用户档案...';
+      } else if (progress < 0.5) {
+        mainText = '身份确认: 黄昭宪';
       } else if (progress < 0.7) {
-        mainText = 'Decrypting security protocols...';
+        mainText = '角色: 游戏发行渠道运营专家';
       } else {
-        mainText = 'Access granted. Redirecting...';
+        mainText = '状态: 7年经验 | 1亿+流水操盘 | 在线';
       }
       
       // 根据屏幕宽度调整字体大小
@@ -403,258 +404,74 @@ const IntroAnimation: React.FC<IntroAnimationProps> = ({ onComplete }) => {
       const commandFontSize = isMobileDevice ? 12 : 14;
       
       // 添加发光效果
+      ctx.save();
       ctx.fillStyle = '#00FF00';
       ctx.font = `${mainFontSize}px Consolas, monospace`;
       ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
       ctx.shadowColor = 'rgba(0, 255, 65, 0.5)';
       ctx.shadowBlur = 10;
+      ctx.imageSmoothingEnabled = false;
       
-      // 绘制原始文本
-      ctx.fillText(mainText, centerX, centerY - (isMobileDevice ? 20 : 30));
+      // 绘制原始文本（使用整数坐标避免抖动）
+      const textY = centerY - (isMobileDevice ? 20 : 30);
+      ctx.fillText(mainText, Math.round(centerX), Math.round(textY));
       
-      // 添加glitch效果
+      // 添加glitch效果（保持效果但减少抖动）
       if (Math.random() > 0.8) {
         ctx.fillStyle = '#008F11';
-        ctx.fillText(mainText, centerX + Math.random() * 2 - 1, centerY - (isMobileDevice ? 20 : 30) + Math.random() * 2 - 1);
+        ctx.fillText(mainText, Math.round(centerX + Math.random() * 2 - 1), Math.round(textY + Math.random() * 2 - 1));
       }
       if (Math.random() > 0.9) {
         ctx.fillStyle = '#00ff41';
-        ctx.fillText(mainText, centerX + Math.random() * 3 - 1.5, centerY - (isMobileDevice ? 20 : 30) + Math.random() * 3 - 1.5);
+        ctx.fillText(mainText, Math.round(centerX + Math.random() * 3 - 1.5), Math.round(textY + Math.random() * 3 - 1.5));
       }
+      ctx.restore();
       
       // 重置阴影效果
       ctx.shadowColor = 'transparent';
       ctx.shadowBlur = 0;
 
       // 绘制终端命令
+      ctx.save(); // 保存当前状态
       ctx.fillStyle = '#00FF00';
       ctx.font = `${commandFontSize}px Consolas, monospace`;
       ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
       ctx.shadowColor = 'rgba(0, 255, 65, 0.3)';
       ctx.shadowBlur = 5;
+      ctx.imageSmoothingEnabled = false; // 禁用图像平滑，减少抖动
       const currentCommand = terminalCommands[currentCommandIndex];
       // 添加打字效果
       const displayText = currentCommand.substring(0, Math.min(currentCommand.length, Math.floor(commandDisplayTime / 10)));
-      ctx.fillText(displayText, centerX, centerY + (isMobileDevice ? 35 : 50));
+      // 使用整数坐标避免抖动
+      ctx.fillText(displayText, Math.round(centerX), Math.round(centerY + (isMobileDevice ? 35 : 50)));
+      ctx.restore(); // 恢复状态
       
       // 绘制终端输入模拟
+      ctx.save();
       ctx.fillStyle = '#00FFFF';
       ctx.font = `${commandFontSize}px Consolas, monospace`;
       ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.imageSmoothingEnabled = false;
       const inputDisplay = terminalInput + (cursorVisible ? '|' : '');
-      ctx.fillText(`> ${inputDisplay}`, centerX, centerY + (isMobileDevice ? 60 : 80));
+      ctx.fillText(`> ${inputDisplay}`, Math.round(centerX), Math.round(centerY + (isMobileDevice ? 60 : 80)));
+      ctx.restore();
       
       // 绘制解码效果
+      ctx.save();
       ctx.fillStyle = '#00FF00';
       ctx.font = `${commandFontSize}px Consolas, monospace`;
       ctx.textAlign = 'center';
-      ctx.fillText(decodedText, centerX, centerY + (isMobileDevice ? 85 : 110));
+      ctx.textBaseline = 'middle';
+      ctx.imageSmoothingEnabled = false;
+      ctx.fillText(decodedText, Math.round(centerX), Math.round(centerY + (isMobileDevice ? 85 : 110)));
+      ctx.restore();
       
       // 重置阴影效果
       ctx.shadowColor = 'transparent';
       ctx.shadowBlur = 0;
-
-      // 绘制全球网络拓扑图（右上角）- 地球仪样式
-      const networkTopologyX = canvas.width - 350;
-      const networkTopologyY = 100;
-      const globeRadius = 120;
-      const globeCenterX = networkTopologyX + globeRadius;
-      const globeCenterY = networkTopologyY + globeRadius;
-      
-      // 绘制标题
-      ctx.save(); // 保存当前状态
-      ctx.fillStyle = '#00FF00';
-      ctx.font = '14px Consolas, monospace';
-      ctx.textAlign = 'center';
-      ctx.textBaseline = 'top';
-      ctx.shadowColor = 'transparent'; // 确保没有阴影导致抖动
-      ctx.shadowBlur = 0;
-      ctx.imageSmoothingEnabled = false; // 禁用图像平滑，减少抖动
-      ctx.fillText('GLOBAL NETWORK', Math.round(globeCenterX), Math.round(networkTopologyY - 30)); // 坐标取整
-      ctx.restore(); // 恢复状态
-      
-      // 绘制地球仪外圈
-      ctx.beginPath();
-      ctx.arc(globeCenterX, globeCenterY, globeRadius, 0, Math.PI * 2);
-      ctx.strokeStyle = 'rgba(0, 255, 65, 0.5)';
-      ctx.lineWidth = 3;
-      ctx.stroke();
-      
-      // 绘制经纬线
-      ctx.strokeStyle = 'rgba(0, 255, 65, 0.2)';
-      ctx.lineWidth = 1;
-      
-      // 经线
-      for (let i = 0; i < 6; i++) {
-        const angle = (i / 6) * Math.PI;
-        const startX = globeCenterX + Math.cos(angle - Math.PI / 2) * globeRadius;
-        const startY = globeCenterY + Math.sin(angle - Math.PI / 2) * globeRadius;
-        const endX = globeCenterX + Math.cos(angle + Math.PI / 2) * globeRadius;
-        const endY = globeCenterY + Math.sin(angle + Math.PI / 2) * globeRadius;
-        
-        ctx.beginPath();
-        ctx.moveTo(startX, startY);
-        ctx.lineTo(endX, endY);
-        ctx.stroke();
-      }
-      
-      // 纬线
-      for (let i = 1; i < 4; i++) {
-        const y = globeCenterY - globeRadius + (i / 4) * 2 * globeRadius;
-        const halfWidth = Math.sqrt(globeRadius * globeRadius - (y - globeCenterY) * (y - globeCenterY));
-        
-        ctx.beginPath();
-        ctx.moveTo(globeCenterX - halfWidth, y);
-        ctx.lineTo(globeCenterX + halfWidth, y);
-        ctx.stroke();
-      }
-      
-      // 地球仪上的节点位置（经纬度转换为坐标）
-      const globeNodes = [
-        { id: 'TOK', lat: 35, lon: 139 },
-        { id: 'LON', lat: 51, lon: -0.1 },
-        { id: 'NYC', lat: 40, lon: -74 },
-        { id: 'BER', lat: 52, lon: 13 },
-        { id: 'TYO', lat: 35, lon: 139 },
-        { id: 'SHA', lat: 31, lon: 121 },
-        { id: 'YOU', lat: 39, lon: 116 } // 北京作为当前位置
-      ];
-      
-      // 转换经纬度到地球仪坐标
-      const latLonToXY = (lat: number, lon: number) => {
-        const phi = (90 - lat) * Math.PI / 180;
-        const theta = (lon + 180) * Math.PI / 180;
-        
-        let x = Math.sin(phi) * Math.cos(theta);
-        let y = Math.cos(phi);
-        let z = Math.sin(phi) * Math.sin(theta);
-        
-        // 简单的正射投影
-        const scale = globeRadius * 0.8;
-        return {
-          x: globeCenterX + x * scale,
-          y: globeCenterY - y * scale,
-          visible: z > 0 // 只显示正面的点
-        };
-      };
-      
-      // 绘制地球仪上的节点
-      globeNodes.forEach(node => {
-        const pos = latLonToXY(node.lat, node.lon);
-        if (pos.visible) {
-          const nodeColor = node.id === 'YOU' ? '#00FFFF' : '#00FF00';
-          
-          // 绘制节点
-          ctx.beginPath();
-          ctx.arc(pos.x, pos.y, node.id === 'YOU' ? 8 : 5, 0, Math.PI * 2);
-          ctx.fillStyle = nodeColor;
-          ctx.shadowColor = nodeColor;
-          ctx.shadowBlur = node.id === 'YOU' ? 15 : 8;
-          ctx.fill();
-          ctx.shadowBlur = 0;
-          
-          // 绘制标签
-          ctx.fillStyle = '#FFFFFF';
-          ctx.font = '10px Consolas, monospace';
-          ctx.textAlign = 'center';
-          ctx.textBaseline = 'top';
-          ctx.fillText(node.id, pos.x, pos.y + 12);
-        }
-      });
-      
-      // 绘制当前位置的标记
-      const youPos = latLonToXY(39, 116);
-      if (youPos.visible) {
-        ctx.fillStyle = '#00FFFF';
-        ctx.font = '12px Consolas, monospace';
-        ctx.textAlign = 'center';
-        ctx.fillText('YOUR POSITION', globeCenterX, networkTopologyY + 2 * globeRadius + 20);
-      }
-      
-      // 绘制网络状态信息
-      ctx.fillStyle = '#00FFFF';
-      ctx.font = '12px Consolas, monospace';
-      ctx.textAlign = 'center';
-      ctx.fillText(`Latency: 24ms | Route: 7 hops`, globeCenterX, networkTopologyY + 2 * globeRadius + 40);
-      
-      // 绘制系统资源仪表盘（右下角）- 调整位置
-      const dashboardX = canvas.width - 450;
-      const dashboardY = canvas.height - 220;
-      
-      // 绘制标题
-      ctx.fillStyle = '#00FF00';
-      ctx.font = '14px Consolas, monospace';
-      ctx.textAlign = 'left';
-      ctx.fillText('SYSTEM RESOURCES', dashboardX, dashboardY - 20);
-      
-      // CPU负载
-      ctx.fillStyle = '#00FFFF';
-      ctx.font = '12px Consolas, monospace';
-      ctx.fillText(`CPU LOAD`, dashboardX, dashboardY + 10);
-      const cpuBarWidth = 150;
-      const cpuBarHeight = 20;
-      // 背景条
-      ctx.fillStyle = '#1A1A1A';
-      ctx.fillRect(dashboardX, dashboardY + 20, cpuBarWidth, cpuBarHeight);
-      // 进度条
-      ctx.fillStyle = '#00FF00';
-      ctx.fillRect(dashboardX, dashboardY + 20, cpuBarWidth * systemResources.cpu / 100, cpuBarHeight);
-      // 百分比文本
-      ctx.fillStyle = '#00FFFF';
-      ctx.font = '12px Consolas, monospace';
-      ctx.textAlign = 'right';
-      ctx.fillText(`${systemResources.cpu}%`, dashboardX + cpuBarWidth + 20, dashboardY + 35);
-      
-      // 内存使用
-      ctx.fillStyle = '#00FFFF';
-      ctx.font = '12px Consolas, monospace';
-      ctx.textAlign = 'left';
-      ctx.fillText(`MEMORY`, dashboardX + 200, dashboardY + 10);
-      // 背景条 - 调整宽度
-      const memoryBarWidth = 130;
-      ctx.fillStyle = '#1A1A1A';
-      ctx.fillRect(dashboardX + 200, dashboardY + 20, memoryBarWidth, cpuBarHeight);
-      // 进度条
-      const memoryUsage = systemResources.memory;
-      const memoryPercent = (memoryUsage / systemResources.memoryTotal) * 100;
-      ctx.fillStyle = '#00FF00';
-      ctx.fillRect(dashboardX + 200, dashboardY + 20, memoryBarWidth * memoryPercent / 100, cpuBarHeight);
-      // 内存文本 - 调整位置
-      ctx.fillStyle = '#00FFFF';
-      ctx.font = '12px Consolas, monospace';
-      ctx.textAlign = 'right';
-      ctx.fillText(`${systemResources.memory.toFixed(1)}GB/${systemResources.memoryTotal.toFixed(1)}GB`, dashboardX + 200 + memoryBarWidth + 30, dashboardY + 35);
-      
-      // 网络I/O
-      ctx.fillStyle = '#00FFFF';
-      ctx.font = '12px Consolas, monospace';
-      ctx.textAlign = 'left';
-      ctx.fillText(`NETWORK I/O`, dashboardX, dashboardY + 60);
-      ctx.fillText(`↑ ${systemResources.networkUp}MB/s`, dashboardX, dashboardY + 80);
-      ctx.fillText(`↓ ${systemResources.networkDown}MB/s`, dashboardX, dashboardY + 95);
-      
-      // 磁盘加密
-      ctx.fillStyle = '#00FFFF';
-      ctx.font = '12px Consolas, monospace';
-      ctx.textAlign = 'left';
-      ctx.fillText(`DISK ENCRYPT`, dashboardX + 200, dashboardY + 60);
-      // 背景条
-      ctx.fillStyle = '#1A1A1A';
-      ctx.fillRect(dashboardX + 200, dashboardY + 70, cpuBarWidth, cpuBarHeight);
-      // 进度条
-      ctx.fillStyle = '#00FF00';
-      ctx.fillRect(dashboardX + 200, dashboardY + 70, cpuBarWidth * systemResources.diskEncrypt / 100, cpuBarHeight);
-      // 百分比文本
-      ctx.fillStyle = '#00FFFF';
-      ctx.font = '12px Consolas, monospace';
-      ctx.textAlign = 'right';
-      ctx.fillText(`${systemResources.diskEncrypt}%`, dashboardX + 200 + cpuBarWidth + 20, dashboardY + 85);
-      
-      // 加密状态
-      ctx.fillStyle = '#00FFFF';
-      ctx.font = '12px Consolas, monospace';
-      ctx.textAlign = 'left';
-      ctx.fillText(`Encryption: AES-256-GCM | Status: ACTIVE`, dashboardX, dashboardY + 130);
 
       animationIdRef.current = requestAnimationFrame(draw);
     };
@@ -699,16 +516,14 @@ const IntroAnimation: React.FC<IntroAnimationProps> = ({ onComplete }) => {
     const progress = countdown / 100;
     let newIndex = currentCommandIndex;
     
-    if (progress < 0.2) {
+    if (progress < 0.25) {
       newIndex = 0;
-    } else if (progress < 0.4) {
+    } else if (progress < 0.5) {
       newIndex = 1;
-    } else if (progress < 0.6) {
+    } else if (progress < 0.75) {
       newIndex = 2;
-    } else if (progress < 0.8) {
-      newIndex = 3;
     } else {
-      newIndex = 4;
+      newIndex = 3;
     }
     
     if (newIndex !== currentCommandIndex) {

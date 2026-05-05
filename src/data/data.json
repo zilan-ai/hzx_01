@@ -14,42 +14,66 @@
     {
       "name": "游戏数据分析",
       "level": 90,
-      "icon": "data"
+      "icon": "📊",
+      "keywords": ["用户留存", "付费转化", "数据看板"],
+      "tools": ["SQL", "Python", "Excel"],
+      "projects": 3
     },
     {
       "name": "活动策划",
       "level": 85,
-      "icon": "event"
+      "icon": "🎉",
+      "keywords": ["节日活动", "周年庆", "效果评估"],
+      "tools": ["PS", "Notion", "飞书"],
+      "projects": 5
     },
     {
       "name": "用户运营",
       "level": 80,
-      "icon": "user"
+      "icon": "👥",
+      "keywords": ["用户分层", "留存优化", "社区维护"],
+      "tools": ["企业微信", "Discord", "问卷星"],
+      "projects": 4
     },
     {
       "name": "市场推广",
       "level": 95,
-      "icon": "market"
+      "icon": "📈",
+      "keywords": ["渠道联运", "素材投放", "曝光资源"],
+      "tools": ["巨量引擎", "快手广告", "广点通"],
+      "projects": 6
     },
     {
       "name": "数据可视化",
       "level": 90,
-      "icon": "visual"
+      "icon": "📉",
+      "keywords": ["指标监控", "趋势分析", "报告生成"],
+      "tools": ["Tableau", "Power BI", "Python"],
+      "projects": 2
     },
     {
       "name": "用户增长",
       "level": 85,
-      "icon": "growth"
+      "icon": "🚀",
+      "keywords": ["拉新策略", "转化优化", "裂变营销"],
+      "tools": ["神策数据", "GrowingIO", "A/B测试"],
+      "projects": 4
     },
     {
       "name": "游戏产品",
       "level": 70,
-      "icon": "game"
+      "icon": "🎮",
+      "keywords": ["版本规划", "资源平衡", "玩家反馈"],
+      "tools": ["飞书文档", "Figma", "Axure"],
+      "projects": 2
     },
     {
       "name": "团队协作",
       "level": 85,
-      "icon": "team"
+      "icon": "🤝",
+      "keywords": ["跨部门沟通", "项目管理", "流程优化"],
+      "tools": ["飞书", "Trello", "Slack"],
+      "projects": 0
     }
   ], 
   "projects": [
