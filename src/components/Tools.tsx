@@ -30,6 +30,13 @@ const Tools: React.FC = () => {
       description: "游戏市场推广工具，包括渠道管理、素材管理、效果分析等功能。",
       features: ["渠道管理", "素材管理", "效果分析", "投放优化"],
       image: "https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=pixel%20style%20marketing%20campaign%20dashboard,%208-bit%20style,%20green%20and%20black%20color%20scheme&image_size=square"
+    },
+    {
+      id: 5,
+      title: "AI 工具导航",
+      description: "精选国内外主流AI工具，涵盖创作、编程、办公等场景，助你快速找到最适合的AI伙伴。",
+      features: ["国内AI", "国外AI", "创作工具", "编程助手"],
+      image: "https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=pixel%20style%20AI%20tools%20navigation%20map%20with%20glowing%20nodes%20and%20connections,%208-bit%20style,%20green%20and%20black%20color%20scheme&image_size=square"
     }
   ];
 

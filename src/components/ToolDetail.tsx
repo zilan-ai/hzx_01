@@ -467,6 +467,130 @@ const ToolDetail: React.FC = () => {
             </section>
           </div>
         );
+      case 5:
+        return (
+          <div>
+            <div className="page-header mb-12">
+              <Link to="/tools" className="inline-flex items-center gap-2 text-[#34d399] text-sm mb-5 opacity-80 hover:opacity-100 transition-opacity">
+                ← 返回工具首页
+              </Link>
+              <h1 className="text-3xl font-bold mb-3 bg-gradient-to-r from-[#34d399] to-[#4ade80] bg-clip-text text-transparent">
+                AI 工具导航
+              </h1>
+              <p className="text-[#9ca3af] text-base max-w-2xl">
+                精选国内外主流AI工具，涵盖创作、编程、办公等场景，助你快速找到最适合的AI伙伴。
+              </p>
+            </div>
+
+            <section className="category mb-12 animate-fadeInUp">
+              <div className="category-header flex items-center gap-3 mb-5 pb-3 border-b border-[#374151]">
+                <div className="category-icon w-9 h-9 bg-[rgba(52,211,153,0.08)] border border-[rgba(52,211,153,0.2)] rounded-md flex items-center justify-center">
+                  🇨🇳
+                </div>
+                <h2 className="category-title text-xl font-bold">国内 AI 工具</h2>
+                <span className="ml-auto category-badge bg-[rgba(52,211,153,0.1)] text-[#34d399] px-2.5 py-1 rounded-full text-xs font-semibold border border-[rgba(52,211,153,0.15)]">
+                  无需翻墙
+                </span>
+              </div>
+              <div className="tools-grid grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                <ToolCard
+                  name="即梦"
+                  tag="免费积分"
+                  desc={'一站式\u201cAI片场\u201d，电商与短视频创作神器，每日签到免费积分。'}
+                  features={["AI片场", "短视频", "电商创作"]}
+                  url="https://jimeng.jianying.com/ai-tool/home"
+                />
+                <ToolCard
+                  name="千问"
+                  tag="免费"
+                  desc="阿里生态全能型助手，原生多模态与生活服务Agent。"
+                  features={["多模态", "生活服务", "阿里生态"]}
+                  url="https://www.qianwen.com/"
+                />
+                <ToolCard
+                  name="豆包"
+                  tag="免费"
+                  desc={'极具\u201c网感\u201d的情绪陪伴与多模态交互搭子。'}
+                  features={["情绪陪伴", "多模态", "交互搭子"]}
+                  url="https://www.doubao.com/chat/"
+                />
+                <ToolCard
+                  name="元宝"
+                  tag="免费"
+                  desc="深度整合微信生态的办公与资讯效率工具。"
+                  features={["微信生态", "办公效率", "资讯整合"]}
+                  url="https://yuanbao.tencent.com/chat/naQivTmsDa"
+                />
+                <ToolCard
+                  name="Kimi"
+                  tag="免费"
+                  desc="专注生产力与复杂任务的长文本专家。"
+                  features={["长文本", "生产力", "复杂任务"]}
+                  url="https://www.kimi.com/"
+                />
+                <ToolCard
+                  name="小云雀"
+                  tag="免费"
+                  desc="零门槛AI短剧与短视频创作Agent。"
+                  features={["短剧创作", "短视频", "零门槛"]}
+                  url="https://xyq.jianying.com/"
+                />
+                <ToolCard
+                  name="DeepSeek"
+                  tag="免费"
+                  desc="硬核的编程与逻辑推理专家。"
+                  features={["编程", "逻辑推理", "硬核技术"]}
+                  url="https://www.deepseek.com/"
+                />
+              </div>
+            </section>
+
+            <section className="category mb-12 animate-fadeInUp" style={{ animationDelay: '0.1s' }}>
+              <div className="category-header flex items-center gap-3 mb-5 pb-3 border-b border-[#374151]">
+                <div className="category-icon w-9 h-9 bg-[rgba(52,211,153,0.08)] border border-[rgba(52,211,153,0.2)] rounded-md flex items-center justify-center">
+                  🌍
+                </div>
+                <h2 className="category-title text-xl font-bold">国外 AI 工具</h2>
+                <span className="ml-auto category-badge bg-[rgba(239,68,68,0.1)] text-[#f87171] px-2.5 py-1 rounded-full text-xs font-semibold border border-[rgba(239,68,68,0.15)]">
+                  需科学上网
+                </span>
+              </div>
+              <div className="tools-grid grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                <ToolCard
+                  name="OpenAI (ChatGPT)"
+                  tag="付费/免费版"
+                  desc={'从\u201c陪你聊天\u201d到\u201c替你干活\u201d的超级智能体。'}
+                  features={["超级智能体", "多模态", "Agent"]}
+                  url="https://openai.com/"
+                  limitation="有国内阉割版，满血需要科学上网"
+                />
+                <ToolCard
+                  name="Google (Gemini)"
+                  tag="免费/付费"
+                  desc={'原生多模态与全栈推理的\u201cAI战神\u201d。'}
+                  features={["多模态", "全栈推理", "Google生态"]}
+                  url="https://gemini.google.com"
+                  limitation="科学上网"
+                />
+                <ToolCard
+                  name="Anthropic (Claude)"
+                  tag="付费/免费版"
+                  desc={'最懂安全与可解释性的\u201c靠谱同事\u201d。'}
+                  features={["安全可靠", "可解释性", "长文本"]}
+                  url="https://claude.ai"
+                  limitation="科学上网"
+                />
+              </div>
+              <div className="recommendation mt-4 bg-gradient-to-br from-[rgba(239,68,68,0.05)] to-[rgba(239,68,68,0.02)] border border-[rgba(239,68,68,0.15)] rounded-lg p-3.5 flex items-center gap-2.5">
+                <span className="recommendation-icon">⚠️</span>
+                <span className="recommendation-text text-sm text-[#9ca3af]">
+                  <strong className="text-[#f87171] font-semibold">温馨提示：</strong>
+                  以上国外工具在国内使用需要科学上网，部分工具存在国内阉割版，功能可能不完整。
+                </span>
+              </div>
+            </section>
+          </div>
+        );
       default:
         return (
           <div className="text-center py-16">
@@ -507,9 +631,10 @@ interface ToolCardProps {
   desc: string;
   features: string[];
   url: string;
+  limitation?: string;
 }
 
-const ToolCard: React.FC<ToolCardProps> = ({ name, tag, desc, features, url }) => {
+const ToolCard: React.FC<ToolCardProps> = ({ name, tag, desc, features, url, limitation }) => {
   return (
     <div className="tool-card bg-[#111827] border border-[#374151] rounded-lg p-5 transition-all duration-300 hover:border-[#34d399] hover:-translate-y-1 hover:shadow-lg hover:shadow-[#34d399]/15 relative overflow-hidden">
       <div className="tool-card-before absolute top-0 left-0 right-0 h-0.5 bg-gradient-to-r from-[#34d399] to-transparent opacity-0 transition-opacity duration-300"></div>
@@ -520,6 +645,12 @@ const ToolCard: React.FC<ToolCardProps> = ({ name, tag, desc, features, url }) =
         </span>
       </div>
       <p className="tool-desc text-sm text-[#9ca3af] line-clamp-2 mb-3.5">{desc}</p>
+      {limitation && (
+        <div className="mb-3.5 flex items-center gap-1.5 text-xs text-[#f87171] bg-[rgba(239,68,68,0.08)] px-2.5 py-1.5 rounded-md border border-[rgba(239,68,68,0.15)]">
+          <span>⚠️</span>
+          <span>{limitation}</span>
+        </div>
+      )}
       <div className="tool-footer flex justify-between items-center pt-3 border-t border-[#374151]">
         <div className="tool-features flex gap-1.5 flex-wrap">
           {features.map((feature, index) => (
